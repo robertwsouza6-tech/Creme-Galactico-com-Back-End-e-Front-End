@@ -1,0 +1,197 @@
+ :root {
+  --primary-color: #15102F;
+  --secondary-color: #6943A1;
+  --accent-color: #D7FF62;
+  --tertiary-color: #FFFFFFB3;
+  --font-family: "DM Sans", sans-serif;
+}
+
+.notificacoes_wrapper {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 380px;
+  width: calc(100% - 48px);
+  pointer-events: none;
+  font-family: var(--font-family);
+}
+
+.notificacao_toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(21, 16, 47, 0.96);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  border: 1px solid var(--secondary-color);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(105, 67, 161, 0.35);
+  animation: entrarNotificacao 0.28s ease-out;
+}
+
+.notificacao_toast.sucesso {
+  border-color: var(--accent-color);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(215, 255, 98, 0.24);
+}
+
+.notificacao_toast.erro {
+  border-color: #f87171;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(248, 113, 113, 0.28);
+}
+
+.notificacao_toast.aviso {
+  border-color: var(--secondary-color);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(105, 67, 161, 0.4);
+}
+
+.notificacao_icone {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.notificacao_toast.sucesso .notificacao_icone {
+  color: var(--accent-color);
+}
+
+.notificacao_toast.erro .notificacao_icone {
+  color: #f87171;
+}
+
+.notificacao_toast.aviso .notificacao_icone {
+  color: var(--accent-color);
+}
+
+.notificacao_texto {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  flex: 1;
+  color: #ffffff;
+}
+
+.notificacao_fechar {
+  background: transparent;
+  border: none;
+  color: var(--tertiary-color);
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 2px 6px;
+  transition: color 0.2s ease;
+}
+
+.notificacao_fechar:hover {
+  color: var(--accent-color);
+}
+
+.galactico_modal_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(21, 16, 47, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: var(--font-family);
+  animation: fadeOverlay 0.2s ease-out;
+}
+
+.galactico_modal_card {
+  width: 100%;
+  max-width: 420px;
+  background: linear-gradient(160deg, #1d1640 0%, var(--primary-color) 100%);
+  border: 1px solid var(--secondary-color);
+  border-radius: 18px;
+  padding: 26px;
+  color: #ffffff;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7),
+    0 0 28px rgba(105, 67, 161, 0.38);
+}
+
+.galactico_modal_badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-color);
+  margin-bottom: 10px;
+}
+
+.galactico_modal_mensagem {
+  margin: 0 0 22px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--tertiary-color);
+}
+
+.galactico_modal_acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.btn_modal_cancelar,
+.btn_modal_confirmar {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.btn_modal_cancelar {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--tertiary-color);
+}
+
+.btn_modal_cancelar:hover {
+  background: rgba(105, 67, 161, 0.28);
+  border-color: var(--secondary-color);
+  color: #ffffff;
+}
+
+.btn_modal_confirmar {
+  background: var(--accent-color);
+  border: none;
+  color: var(--primary-color);
+}
+
+.btn_modal_confirmar:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(215, 255, 98, 0.3);
+}
+
+@keyframes entrarNotificacao {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeOverlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

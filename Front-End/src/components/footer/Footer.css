@@ -1,0 +1,157 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+footer {
+  background-color: #15102f;
+  padding-top: 10px;
+}
+
+/* --- Barra de Administrador Sincronizada --- */
+.footer_admin_bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  max-width: 1440px;
+  margin: 15px auto 0;
+  padding: 14px 24px;
+  background: rgba(105, 67, 161, 0.22);
+  border: 1px solid rgba(215, 255, 98, 0.35);
+  border-radius: 16px;
+  color: #f8f3e7;
+}
+
+.footer_admin_status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.footer_admin_status strong {
+  color: #D7FF62;
+}
+
+.admin_dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #D7FF62;
+  box-shadow: 0 0 10px #D7FF62;
+}
+
+.footer_admin_actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn_footer_admin {
+  background-color: #D7FF62;
+  color: #15102f !important;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 30px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn_footer_admin:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(215, 255, 98, 0.25);
+}
+
+.btn_footer_sair {
+  background: transparent;
+  color: #f8f3e7;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn_footer_sair:hover {
+  border-color: #ff6b6b;
+  color: #ff6b6b;
+}
+
+/* --- Seu Banner Original do Footer --- */
+.footer_banner3 {
+  color: #ffffff;
+  padding: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  gap: 20px;
+}
+
+.footer_banner3 img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.footer_banner3 span {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.box_info3 {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 480px;
+  font-size: 12px;
+  padding: 10px;
+}
+
+.box_info3 a {
+  color: aliceblue;
+  text-decoration: none;
+  margin: 0px 10px;
+  transition: color 0.2s ease;
+}
+
+.box_info3 a:hover {
+  color: #D7FF62;
+}
+
+.footer_admin_navlink {
+  color: #D7FF62 !important;
+  font-weight: 600;
+}
+
+.colorido {
+  color: #6943a1;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 768px) {
+  .footer_admin_bar {
+    margin: 15px 20px 0;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer_banner3 {
+    flex-direction: column;
+    text-align: center;
+    gap: 18px;
+  }
+}

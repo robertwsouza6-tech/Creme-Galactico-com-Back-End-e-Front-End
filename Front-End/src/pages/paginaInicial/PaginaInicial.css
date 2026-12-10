@@ -1,0 +1,259 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Bricolage+Grotesque:opsz,wght@12..96,600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #15102F;
+  --secondary-color: #6943A1;
+  --accent-color: #D7FF62;
+  --tertiary-color: #FFFFFFB3;
+  --font-family: "DM Sans", sans-serif;
+}
+
+body {
+  background-color: var(--primary-color);
+  color: #fff;
+  min-height: 100vh;
+  min-width: 320px;
+  overflow-x: hidden;
+  font-family: var(--font-family);
+}
+
+.cs_span {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-style: italic;
+  color: var(--accent-color);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.h2_span {
+  color: var(--accent-color);
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-weight: 400;
+  letter-spacing: -.05em;
+  text-transform: none;
+  font-style: italic;
+}
+
+.hero_section {
+  position: relative;
+  min-height: calc(100vh - 92px);
+  padding: 60px 5vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-image: url(../../assets/Sorvete\ cósmico\ entre\ asteroides.png);
+  background-size: cover;
+  background-position: center;
+}
+
+.hero_home_container {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero_home_content h2 {
+  color: #F8F3E7;
+  font-size: clamp(52px, 6.5vw, 96px);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-stretch: condensed;
+  font-weight: 600;
+  line-height: 0.85;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.hero_home_content p {
+  color: var(--tertiary-color);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 480px;
+  margin-bottom: 36px;
+}
+
+.hero_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+  padding: 12px 14px 12px 28px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero_btn .btn_arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.btn_arrow svg {
+  color: #F8F3E7;
+}
+
+.btn_arrow svg:hover {
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+}
+
+.hero_btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(215, 255, 98, 0.3);
+}
+
+.hero_btn:hover .btn_arrow {
+  transform: translateX(3px);
+}
+
+.hero_home_visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.story_section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  min-height: 100vh;
+  align-items: stretch;
+  padding: 0;
+  background: var(--primary-color);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.story_image_wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  overflow: hidden;
+}
+
+.story_img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.story_content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 8vw;
+}
+
+.story_content .cs_span {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-family);
+  font-style: normal;
+  color: var(--accent-color);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.story_content h2 {
+  color: #F8F3E7;
+  font-size: clamp(42px, 5vw, 76px);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-stretch: condensed;
+  font-weight: 600;
+  line-height: 0.88;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.story_content .h2_span {
+  color: var(--accent-color);
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-weight: 400;
+  letter-spacing: -.05em;
+  text-transform: none;
+  font-style: italic;
+}
+
+.story_content p {
+  color: var(--tertiary-color);
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 500px;
+}
+
+.story_stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 32px;
+}
+
+.stat_item h3 {
+  font-size: 36px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.stat_item p {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--tertiary-color);
+  line-height: 1.3;
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+
+  .hero_home_container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .story_section {
+    grid-template-columns: 1fr;
+  }
+
+  .story_image_wrapper {
+    height: 380px;
+    min-height: auto;
+  }
+
+  .story_content {
+    padding: 60px 24px;
+  }
+}
