@@ -8,7 +8,6 @@ import {
   parsePreco,
   formatarMoeda,
 } from '../../context/CarrinhoContext';
-import DetProduto, { type ProdutoDetalhe } from '../detproduto/DetProduto';
 import './Menu.css';
 
 interface ProdutoSelecionado {
@@ -47,10 +46,6 @@ function Menu() {
   const [produtoModal, setProdutoModal] = useState<ProdutoSelecionado | null>(
     null
   );
-  const [produtoDetalhe, setProdutoDetalhe] = useState<{
-    id: number;
-    descricao: string;
-  } | null>(null);
   const [toppingsSelecionados, setToppingsSelecionados] = useState<string[]>(
     []
   );
@@ -60,43 +55,6 @@ function Menu() {
     (acc, categoria) => acc + categoria.itens.length,
     0
   );
-
-  function handleAbrirDetalhes(produto: ProdutoSelecionado) {
-    setProdutoDetalhe({
-      id: produto.id,
-      descricao: produto.descricao,
-    });
-  }
-
-  function handleAdicionarDoDetalhe(
-    produto: ProdutoDetalhe,
-    quantidade: number
-  ) {
-    if (!usuarioLogado) {
-      notificar(
-        'Faça login ou crie sua conta para montar seu pedido galáctico!',
-        'aviso'
-      );
-      navigate('/cadastro');
-      return;
-    }
-
-    for (let i = 0; i < quantidade; i++) {
-      adicionarItem({
-        produtoId: produto.id,
-        nome: produto.nome,
-        precoUnitario: produto.precoNumero,
-        precoFormatado: produto.preco,
-        imagem: produto.imagem,
-        toppings: [],
-      });
-    }
-
-    notificar(
-      `${quantidade}x ${produto.nome} adicionado à sua nave!`,
-      'sucesso'
-    );
-  }
 
   async function handleRemoverProdutoAdmin(
     categoriaId: string,
@@ -178,17 +136,6 @@ function Menu() {
     navigate('/checkout');
   }
 
-  if (produtoDetalhe) {
-    return (
-      <DetProduto
-        produtoIdInicial={produtoDetalhe.id}
-        descricaoInicial={produtoDetalhe.descricao}
-        aoAdicionarCarrinho={handleAdicionarDoDetalhe}
-        aoVoltar={() => setProdutoDetalhe(null)}
-      />
-    );
-  }
-
   return (
     <main className="menu_section">
       <div className="menu_container">
@@ -228,8 +175,9 @@ function Menu() {
                   <div
                     className="card"
                     key={produto.id}
-                    onClick={() => handleAbrirDetalhes(produto)}
+                    onClick={() => navigate(`/produto/${produto.id}`)}
                     style={{ cursor: 'pointer' }}
+                    title={`Ver detalhes de ${produto.nome}`}
                   >
                     {isAdmin && (
                       <button
@@ -279,6 +227,7 @@ function Menu() {
         </div>
       </div>
 
+      {/* --- Modal de Escolha de Toppings --- */}
       {produtoModal && (
         <div
           className="modal_overlay"
@@ -346,6 +295,7 @@ function Menu() {
         </div>
       )}
 
+      {/* --- Barra Flutuante da Sacola --- */}
       {totalItens > 0 && (
         <div className="sacola_flutuante_bar">
           <div className="sacola_resumo">
@@ -366,6 +316,7 @@ function Menu() {
         </div>
       )}
 
+      {/* --- Gaveta Lateral / Modal da Sacola --- */}
       {sacolaAberta && (
         <div
           className="modal_overlay"

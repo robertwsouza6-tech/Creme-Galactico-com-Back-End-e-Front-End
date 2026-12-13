@@ -13,7 +13,8 @@ import Cadastro from './pages/cadastro/Cadastro';
 import Checkout from './pages/checkout/Checkout';
 import AcompanharPedido from './pages/acompanharPedido/AcompanharPedido';
 import UltimaPagina from './pages/ultimaPagina/UltimaPagina';
-import DetProduto from './pages/detproduto/DetProduto';
+import DetProduto from './pages/detProduto/DetProduto';
+import TermosPrivacidade from './pages/termosPrivacidade/TermosPrivacidade';
 
 function RotaAdmin({ children }: { children: ReactNode }) {
   const { isAdmin } = useAuth();
@@ -30,6 +31,7 @@ function App() {
             <Routes>
               <Route path="/" element={<PaginaInicial />} />
               <Route path="/menu" element={<Menu />} />
+              <Route path="/produto/:id" element={<DetProduto />} />
               <Route
                 path="/cadastroProdutos"
                 element={
@@ -39,6 +41,7 @@ function App() {
                 }
               />
               <Route path="/cadastro" element={<Cadastro />} />
+              <Route path="/termosPrivacidade" element={<TermosPrivacidade />} />
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/acompanharPedido" element={<AcompanharPedido />} />
               <Route path="/ultimaPagina" element={<UltimaPagina />} />

@@ -16,6 +16,7 @@ function CadastroProdutos() {
   const [preco, setPreco] = useState('');
   const [categoria, setCategoria] = useState('');
   const [descricao, setDescricao] = useState('');
+  const [descricaoLonga, setDescricaoLonga] = useState('');
   const [nomeArquivo, setNomeArquivo] = useState<string>('');
   const [imagemBase64, setImagemBase64] = useState<string>('');
   const [salvando, setSalvando] = useState(false);
@@ -67,6 +68,7 @@ function CadastroProdutos() {
         preco,
         categoriaId: categoria,
         descricao,
+        descricaoLonga: descricaoLonga.trim() || undefined,
         imagemBase64: imagemBase64 || undefined,
       });
 
@@ -165,14 +167,32 @@ function CadastroProdutos() {
               </div>
 
               <div className="form_group">
-                <label htmlFor="descricao">Descrição Detalhada</label>
-                <textarea
+                <label htmlFor="descricao">
+                  Descrição Curta
+                </label>
+                <input
+                  type="text"
                   id="descricao"
                   name="descricao"
-                  rows={5}
-                  placeholder="Conte a história e os ingredientes deste sabor..."
+                  maxLength={90}
+                  placeholder="Ex: Morango fresco com pedaços e calda estelar"
                   value={descricao}
                   onChange={(e) => setDescricao(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="form_group">
+                <label htmlFor="descricaoLonga">
+                  Descrição Longa
+                </label>
+                <textarea
+                  id="descricaoLonga"
+                  name="descricaoLonga"
+                  rows={5}
+                  placeholder="Conte a história completa, textura, modo de preparo e ingredientes deste sabor..."
+                  value={descricaoLonga}
+                  onChange={(e) => setDescricaoLonga(e.target.value)}
                   required
                 />
               </div>

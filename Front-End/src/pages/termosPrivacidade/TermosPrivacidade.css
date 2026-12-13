@@ -1,0 +1,311 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Bricolage+Grotesque:opsz,wght@12..96,600&display=swap');
+
+:root {
+  --primary-color: #15102F;
+  --secondary-color: #6943A1;
+  --accent-color: #D7FF62;
+  --tertiary-color: #FFFFFFB3;
+  --font-family: 'DM Sans', sans-serif;
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --border-color: rgba(255, 255, 255, 0.09);
+}
+
+.termos_section {
+  min-height: calc(100vh - 93px);
+  background: radial-gradient(
+      circle at top right,
+      rgba(105, 67, 161, 0.25),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(215, 255, 98, 0.06),
+      transparent 45%
+    ),
+    var(--primary-color);
+  color: #f8f3e7;
+  font-family: var(--font-family);
+  padding: 48px 5vw 80px;
+}
+
+.termos_container {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.termos_topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.btn_voltar_termos {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card-bg);
+  color: #f8f3e7;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.btn_voltar_termos:hover {
+  border-color: var(--accent-color);
+  background: rgba(215, 255, 98, 0.08);
+  transform: translateX(-2px);
+}
+
+.termos_atualizacao {
+  font-size: 13px;
+  color: var(--tertiary-color);
+}
+
+.termos_header {
+  margin-bottom: 32px;
+}
+
+.termos_header .cs_span {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-style: italic;
+  color: var(--accent-color);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.termos_header h1 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-stretch: condensed;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.termos_header .h2_span {
+  color: var(--accent-color);
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-weight: 400;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: -0.04em;
+}
+
+.termos_header p {
+  color: var(--tertiary-color);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 680px;
+  margin-bottom: 28px;
+}
+
+.termos_tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: rgba(10, 7, 24, 0.65);
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+}
+
+.termos_tab_btn {
+  background: transparent;
+  color: var(--tertiary-color);
+  border: none;
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.termos_tab_btn:hover {
+  color: #fff;
+}
+
+.termos_tab_btn.ativa {
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+}
+
+.termos_card {
+  background: rgba(18, 14, 40, 0.88);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 36px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.termos_conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.termos_bloco {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 18px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.termos_bloco:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.termos_num {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(105, 67, 161, 0.25);
+  border: 1px solid rgba(215, 255, 98, 0.3);
+  color: var(--accent-color);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.termos_bloco h2 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: #f8f3e7;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+
+.termos_bloco p {
+  color: var(--tertiary-color);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.termos_bloco strong {
+  color: #f8f3e7;
+}
+
+.termos_bloco ul {
+  margin-top: 12px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--tertiary-color);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.termos_bloco ul li::marker {
+  color: var(--accent-color);
+}
+
+.termos_footer {
+  margin-top: 32px;
+  padding: 24px 28px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.termos_footer p {
+  color: var(--tertiary-color);
+  font-size: 14.5px;
+}
+
+.termos_footer_acoes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn_termos_primario,
+.btn_termos_secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn_termos_primario {
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+}
+
+.btn_termos_primario:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(215, 255, 98, 0.25);
+}
+
+.btn_termos_secundario {
+  background: transparent;
+  color: #f8f3e7;
+  border: 1px solid var(--border-color);
+}
+
+.btn_termos_secundario:hover {
+  border-color: var(--accent-color);
+}
+
+@media (max-width: 640px) {
+  .termos_card {
+    padding: 24px 20px;
+  }
+
+  .termos_bloco {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .termos_tabs {
+    width: 100%;
+    border-radius: 16px;
+  }
+
+  .termos_tab_btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .termos_footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .termos_footer_acoes,
+  .btn_termos_primario,
+  .btn_termos_secundario {
+    width: 100%;
+  }
+}

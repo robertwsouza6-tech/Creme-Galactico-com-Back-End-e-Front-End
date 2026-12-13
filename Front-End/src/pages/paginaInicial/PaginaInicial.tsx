@@ -64,7 +64,7 @@ export function PaginaInicial() {
           </h2>
 
           <p>
-            Desde 2018, exploramos sabores, texturas e histórias para criar sorvetes que despertam curiosidade.
+            Desde 2026, exploramos sabores, texturas e histórias para criar sorvetes que despertam curiosidade.
             Tudo começa com ingredientes reais, produtores locais e uma dose generosa de imaginação.
           </p>
 

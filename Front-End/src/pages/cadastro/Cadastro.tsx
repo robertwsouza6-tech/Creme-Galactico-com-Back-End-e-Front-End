@@ -393,10 +393,10 @@ function Cadastro() {
                   />
                   <span>
                     Li e concordo com os{' '}
-                    <Link to="/paginaInicial" className="terms_link">
+                    <Link to="/termosPrivacidade" className="terms_link">
                       Termos de Uso e Política de Privacidade
-                    </Link>{' '}
-                    da Creme Galáctico. *
+                    </Link>{'/ '}
+                    da Creme Galáctico.
                   </span>
                 </label>
               )}

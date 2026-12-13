@@ -4,6 +4,7 @@ export interface ProdutoAPI {
   id: number;
   nome: string;
   descricao: string;
+  descricaoLonga?: string;
   preco: string;
   imagem: string;
   alt: string;
@@ -15,13 +16,20 @@ export interface CriarProdutoPayload {
   preco: string;
   categoriaId: string;
   descricao: string;
+  descricaoLonga?: string;
+  imagem?: string;
   imagemBase64?: string;
+  alt?: string;
 }
 
 const produtoService = {
-  async listarTodos(): Promise<ProdutoAPI[]> {
+  async listar(): Promise<ProdutoAPI[]> {
     const resposta = await api.get<ProdutoAPI[]>('/produtos');
     return resposta.data;
+  },
+
+  async listarTodos(): Promise<ProdutoAPI[]> {
+    return this.listar();
   },
 
   async criar(dados: CriarProdutoPayload): Promise<ProdutoAPI> {

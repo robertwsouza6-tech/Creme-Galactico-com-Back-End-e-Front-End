@@ -37,7 +37,7 @@ body {
 
 .cadastro_visual {
   position: relative;
-  background-image: url(../../assets/Casquinha\ Cósmica\ com\ Galáxia\ Espiral.png);
+  background-image: url('../../assets/Casquinha Cósmica com Galáxia Espiral.png');
   background-size: cover;
   background-position: center;
   display: flex;
@@ -377,6 +377,12 @@ body {
 .btn_primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 25px rgba(215, 255, 98, 0.25);
+}
+
+.btn_primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .btn_secondary {

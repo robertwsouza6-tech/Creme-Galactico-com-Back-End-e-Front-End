@@ -25,6 +25,7 @@ export function obterMediaPiloto(): { media: string; quantidade: number } {
         quantidade = dados.quantidade;
       }
     } catch {
+      // ignora erro de parse
     }
   }
 
@@ -97,7 +98,7 @@ function UltimaPagina() {
     return salvos ? JSON.parse(salvos) : DEPOIMENTOS_INICIAIS;
   });
 
-  const [autor, setAutor] = useState(usuarioLogado || '');
+  // Estados de criação de nova avaliação
   const [sabor, setSabor] = useState(SABORES_OPCOES[0]);
   const [texto, setTexto] = useState('');
   const [nota, setNota] = useState(5);
@@ -106,6 +107,14 @@ function UltimaPagina() {
   const [notaEntregadorHover, setNotaEntregadorHover] = useState(0);
   const [enviado, setEnviado] = useState(false);
   const [enviando, setEnviando] = useState(false);
+
+  // Estados de edição de avaliação existente
+  const [editandoId, setEditandoId] = useState<number | null>(null);
+  const [editTexto, setEditTexto] = useState('');
+  const [editSabor, setEditSabor] = useState(SABORES_OPCOES[0]);
+  const [editNota, setEditNota] = useState(5);
+  const [editNotaEntregador, setEditNotaEntregador] = useState(5);
+  const [salvandoEdicao, setSalvandoEdicao] = useState(false);
 
   useEffect(() => {
     let ativo = true;
@@ -132,6 +141,7 @@ function UltimaPagina() {
 
         setDepoimentos([...formatadas, ...DEPOIMENTOS_INICIAIS]);
       } catch {
+        // mantém avaliações locais caso a API esteja offline
       }
     }
 
@@ -141,12 +151,6 @@ function UltimaPagina() {
       ativo = false;
     };
   }, []);
-
-  useEffect(() => {
-    if (usuarioLogado) {
-      setAutor(usuarioLogado);
-    }
-  }, [usuarioLogado]);
 
   useEffect(() => {
     localStorage.setItem(
@@ -165,17 +169,88 @@ function UltimaPagina() {
           .replace('.', ',')
       : '0,0';
 
+  function ehAutorDoComentario(item: Depoimento): boolean {
+    if (!usuarioLogado) return false;
+
+    const mesmoNome =
+      item.autor.trim().toLowerCase() === usuarioLogado.trim().toLowerCase();
+    const ehDepoimentoPadrao = DEPOIMENTOS_INICIAIS.some(
+      (inicial) => inicial.id === item.id
+    );
+
+    return mesmoNome && !ehDepoimentoPadrao;
+  }
+
+  function podeExcluirComentario(item: Depoimento): boolean {
+    if (isAdmin) return true;
+    return ehAutorDoComentario(item);
+  }
+
+  function iniciarEdicao(item: Depoimento) {
+    if (!ehAutorDoComentario(item)) return;
+
+    const textoSemAspas = item.texto.replace(/^"+|"+$/g, '');
+    const saborExtraido = item.detalhe.replace(/^Pediu:\s*/i, '').trim();
+
+    setEditandoId(item.id);
+    setEditTexto(textoSemAspas);
+    setEditSabor(
+      SABORES_OPCOES.includes(saborExtraido) ? saborExtraido : SABORES_OPCOES[0]
+    );
+    setEditNota(item.nota);
+    setEditNotaEntregador(item.notaEntregador || 5);
+  }
+
+  function cancelarEdicao() {
+    setEditandoId(null);
+    setEditTexto('');
+  }
+
+  async function salvarEdicao(item: Depoimento) {
+    if (!editTexto.trim() || salvandoEdicao) return;
+
+    setSalvandoEdicao(true);
+
+    const dadosAtualizados: Depoimento = {
+      ...item,
+      nota: editNota,
+      notaEntregador: editNotaEntregador,
+      texto: `"${editTexto.trim()}"`,
+      detalhe: `Pediu: ${editSabor}`,
+    };
+
+    try {
+      await fetch(`http://localhost:3000/api/avaliacoes/${item.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dadosAtualizados),
+      });
+    } catch {
+      // continua atualizando localmente mesmo se a API estiver offline
+    }
+
+    setDepoimentos((anteriores) =>
+      anteriores.map((dep) => (dep.id === item.id ? dadosAtualizados : dep))
+    );
+
+    setSalvandoEdicao(false);
+    setEditandoId(null);
+    notificar('Sua avaliação foi atualizada!', 'sucesso');
+  }
+
   async function handleEnviarAvaliacao(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
-    if (!usuarioLogado || !autor.trim() || !texto.trim() || enviando) return;
+    if (!usuarioLogado || !texto.trim() || enviando) return;
 
     setEnviando(true);
+
+    const nomeConta = usuarioLogado.trim();
 
     const payload = {
       nota,
       notaEntregador,
       texto: `"${texto.trim()}"`,
-      autor: autor.trim(),
+      autor: nomeConta,
       detalhe: `Pediu: ${sabor}`,
     };
 
@@ -226,21 +301,43 @@ function UltimaPagina() {
     }
   }
 
-  async function handleExcluirComentario(id: number, nomeAutor: string) {
-    const aceitou = await confirmar(
-      `Deseja realmente excluir o comentário de ${nomeAutor}?`,
-      {
-        titulo: 'EXCLUIR RELATO',
-        textoConfirmar: 'Sim, excluir',
-        textoCancelar: 'Cancelar',
-      }
-    );
+  async function handleExcluirComentario(item: Depoimento) {
+    if (!podeExcluirComentario(item)) return;
+
+    const ehProprioAutor = ehAutorDoComentario(item);
+
+    const mensagemConfirmacao = ehProprioAutor
+      ? 'Deseja realmente excluir a sua avaliação?'
+      : `Deseja realmente excluir o comentário de ${item.autor}?`;
+
+    const aceitou = await confirmar(mensagemConfirmacao, {
+      titulo: 'EXCLUIR RELATO',
+      textoConfirmar: 'Sim, excluir',
+      textoCancelar: 'Cancelar',
+    });
 
     if (aceitou) {
+      try {
+        await fetch(`http://localhost:3000/api/avaliacoes/${item.id}`, {
+          method: 'DELETE',
+        });
+      } catch {
+        // continua removendo localmente mesmo se a API estiver offline
+      }
+
+      if (editandoId === item.id) {
+        cancelarEdicao();
+      }
+
       setDepoimentos((anteriores) =>
-        anteriores.filter((item) => item.id !== id)
+        anteriores.filter((dep) => dep.id !== item.id)
       );
-      notificar(`Comentário de ${nomeAutor} removido.`, 'sucesso');
+      notificar(
+        ehProprioAutor
+          ? 'Sua avaliação foi removida.'
+          : `Comentário de ${item.autor} removido.`,
+        'sucesso'
+      );
     }
   }
 
@@ -279,33 +376,203 @@ function UltimaPagina() {
         </div>
 
         <div className="depoimentos_grid">
-          {depoimentos.map((item) => (
-            <div className="card_depoimento" key={item.id}>
-              <div className="card_depoimento_topo">
-                <p className="estrelas">{renderizarEstrelas(item.nota)}</p>
-                {isAdmin && (
-                  <button
-                    type="button"
-                    className="btn_excluir_comentario"
-                    onClick={() => handleExcluirComentario(item.id, item.autor)}
-                    title="Excluir comentário"
+          {depoimentos.map((item) => {
+            const estaEditando = editandoId === item.id;
+
+            return (
+              <div className="card_depoimento" key={item.id}>
+                <div className="card_depoimento_topo">
+                  <p className="estrelas">
+                    {renderizarEstrelas(estaEditando ? editNota : item.nota)}
+                  </p>
+
+                  <div style={{ display: 'flex', gap: '8px' }}>
+                    {ehAutorDoComentario(item) && !estaEditando && (
+                      <button
+                        type="button"
+                        className="btn_excluir_comentario"
+                        style={{
+                          background: 'rgba(215, 255, 98, 0.14)',
+                          borderColor: 'rgba(215, 255, 98, 0.45)',
+                          color: '#D7FF62',
+                        }}
+                        onClick={() => iniciarEdicao(item)}
+                        title="Editar minha avaliação"
+                      >
+                        Editar
+                      </button>
+                    )}
+
+                    {podeExcluirComentario(item) && (
+                      <button
+                        type="button"
+                        className="btn_excluir_comentario"
+                        onClick={() => handleExcluirComentario(item)}
+                        title="Excluir avaliação"
+                      >
+                        Excluir
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {estaEditando ? (
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '10px',
+                      margin: '8px 0',
+                    }}
                   >
-                    Excluir
-                  </button>
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: '8px',
+                      }}
+                    >
+                      <small style={{ color: '#FFFFFFB3' }}>Nota sorvete:</small>
+                      <div>
+                        {[1, 2, 3, 4, 5].map((v) => (
+                          <button
+                            key={v}
+                            type="button"
+                            onClick={() => setEditNota(v)}
+                            style={{
+                              background: 'none',
+                              border: 'none',
+                              cursor: 'pointer',
+                              fontSize: '18px',
+                              color: v <= editNota ? '#D7FF62' : '#555',
+                            }}
+                          >
+                            ★
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: '8px',
+                      }}
+                    >
+                      <small style={{ color: '#FFFFFFB3' }}>Nota piloto:</small>
+                      <div>
+                        {[1, 2, 3, 4, 5].map((v) => (
+                          <button
+                            key={v}
+                            type="button"
+                            onClick={() => setEditNotaEntregador(v)}
+                            style={{
+                              background: 'none',
+                              border: 'none',
+                              cursor: 'pointer',
+                              fontSize: '18px',
+                              color:
+                                v <= editNotaEntregador ? '#D7FF62' : '#555',
+                            }}
+                          >
+                            ★
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <select
+                      value={editSabor}
+                      onChange={(e) => setEditSabor(e.target.value)}
+                      style={{
+                        background: 'rgba(10, 7, 24, 0.75)',
+                        border: '1px solid rgba(255, 255, 255, 0.16)',
+                        borderRadius: '10px',
+                        padding: '8px 10px',
+                        color: '#fff',
+                        fontSize: '13px',
+                      }}
+                    >
+                      {SABORES_OPCOES.map((itemSabor) => (
+                        <option key={itemSabor} value={itemSabor}>
+                          {itemSabor}
+                        </option>
+                      ))}
+                    </select>
+
+                    <textarea
+                      rows={3}
+                      value={editTexto}
+                      onChange={(e) => setEditTexto(e.target.value)}
+                      style={{
+                        background: 'rgba(10, 7, 24, 0.75)',
+                        border: '1px solid rgba(215, 255, 98, 0.45)',
+                        borderRadius: '10px',
+                        padding: '10px',
+                        color: '#fff',
+                        fontSize: '13px',
+                        resize: 'vertical',
+                      }}
+                    />
+
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                      <button
+                        type="button"
+                        onClick={() => salvarEdicao(item)}
+                        disabled={salvandoEdicao}
+                        style={{
+                          flex: 1,
+                          background: '#D7FF62',
+                          color: '#15102F',
+                          border: 'none',
+                          borderRadius: '999px',
+                          padding: '8px 14px',
+                          fontWeight: 700,
+                          fontSize: '12px',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {salvandoEdicao ? 'Salvando...' : 'Salvar'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={cancelarEdicao}
+                        style={{
+                          background: 'transparent',
+                          color: '#FFFFFFB3',
+                          border: '1px solid rgba(255, 255, 255, 0.2)',
+                          borderRadius: '999px',
+                          padding: '8px 14px',
+                          fontWeight: 600,
+                          fontSize: '12px',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        Cancelar
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="depoimento_texto">{item.texto}</p>
                 )}
+
+                <div className="autor">
+                  <strong>{item.autor}</strong>
+                  <span>{item.detalhe}</span>
+                  {item.notaEntregador && (
+                    <small className="autor_piloto_nota">
+                      Piloto Lucas M.: ★ {item.notaEntregador},0
+                    </small>
+                  )}
+                </div>
               </div>
-              <p className="depoimento_texto">{item.texto}</p>
-              <div className="autor">
-                <strong>{item.autor}</strong>
-                <span>{item.detalhe}</span>
-                {item.notaEntregador && (
-                  <small className="autor_piloto_nota">
-                    Piloto Lucas M.: ★ {item.notaEntregador},0
-                  </small>
-                )}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="avaliar_container">
@@ -376,13 +643,14 @@ function UltimaPagina() {
 
                 <div className="avaliar_inputs_linha">
                   <div className="avaliar_campo">
-                    <label htmlFor="nome_avaliador">Seu nome</label>
+                    <label htmlFor="nome_avaliador">Nome da conta</label>
                     <input
                       id="nome_avaliador"
                       type="text"
-                      value={autor}
-                      onChange={(e) => setAutor(e.target.value)}
-                      required
+                      value={usuarioLogado}
+                      readOnly
+                      disabled
+                      title="O nome exibido é o mesmo da sua conta cadastrada"
                     />
                   </div>
 
