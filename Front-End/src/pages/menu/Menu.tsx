@@ -227,7 +227,6 @@ function Menu() {
         </div>
       </div>
 
-      {/* --- Modal de Escolha de Toppings --- */}
       {produtoModal && (
         <div
           className="modal_overlay"
@@ -295,7 +294,6 @@ function Menu() {
         </div>
       )}
 
-      {/* --- Barra Flutuante da Sacola --- */}
       {totalItens > 0 && (
         <div className="sacola_flutuante_bar">
           <div className="sacola_resumo">
@@ -316,7 +314,6 @@ function Menu() {
         </div>
       )}
 
-      {/* --- Gaveta Lateral / Modal da Sacola --- */}
       {sacolaAberta && (
         <div
           className="modal_overlay"

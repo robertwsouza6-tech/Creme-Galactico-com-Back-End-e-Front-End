@@ -251,7 +251,6 @@
   color: var(--accent-color);
 }
 
-/* --- Barra Animada do Trajeto --- */
 .rota_visual {
   display: flex;
   flex-direction: column;
@@ -299,7 +298,6 @@
   transition: left 0.8s ease;
 }
 
-/* --- Cartão do Entregador --- */
 .entregador_box {
   display: flex;
   align-items: center;
@@ -349,7 +347,6 @@
   border-radius: 999px;
 }
 
-/* --- Grade Inferior --- */
 .tracking_grid {
   display: grid;
   grid-template-columns: 1.3fr 0.9fr;
@@ -457,7 +454,6 @@
   color: var(--tertiary-color);
 }
 
-/* --- Resumo Lateral --- */
 .codigo_tag {
   background: rgba(255, 255, 255, 0.08);
   color: var(--accent-color);

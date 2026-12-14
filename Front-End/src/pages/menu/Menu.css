@@ -147,7 +147,6 @@ header {
   font-family: var(--font-family);
 }
 
-/* --- Barra rápida exclusiva do Admin --- */
 .admin_menu_bar {
   margin-top: 28px;
   max-width: 680px;
@@ -191,7 +190,6 @@ header {
   box-shadow: 0 6px 16px rgba(215, 255, 98, 0.35);
 }
 
-/* --- Cards e Categorias --- */
 .card_container {
   max-width: 1200px;
   margin: 0 auto;
@@ -272,7 +270,6 @@ header {
       rgba(21, 16, 47, 0.95) 100%);
 }
 
-/* --- Botão Excluir (exclusivo do Admin, visível apenas ao passar o cursor no card) --- */
 .btn_remover_produto {
   position: absolute;
   top: 12px;
@@ -372,7 +369,6 @@ header {
   background-color: var(--accent-color);
 }
 
-/* --- Modal de Toppings e Overlay --- */
 .modal_overlay {
   position: fixed;
   inset: 0;
@@ -528,7 +524,6 @@ header {
   box-shadow: 0 8px 20px rgba(215, 255, 98, 0.3);
 }
 
-/* --- Barra Flutuante da Sacola --- */
 .sacola_flutuante_bar {
   position: fixed;
   bottom: 24px;
@@ -596,7 +591,6 @@ header {
   transform: scale(1.04);
 }
 
-/* --- Gaveta / Modal da Sacola --- */
 .sacola_drawer {
   background: #15102F;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -757,7 +751,6 @@ header {
   box-shadow: 0 8px 20px rgba(215, 255, 98, 0.3);
 }
 
-/* --- Estilos de Formulários (caso compartilhados) --- */
 .register_section {
   padding: 60px 20px;
   background-color: var(--primary-color);
@@ -958,7 +951,6 @@ header {
   transform: translateY(0);
 }
 
-/* --- Responsividade --- */
 @media (max-width: 900px) {
   .cards {
     grid-template-columns: repeat(2, 1fr);

@@ -143,7 +143,6 @@ html, body {
   gap: 18px;
 }
 
-/* --- Divisor e Grade de Endereço de Entrega --- */
 .address_divider {
   display: flex;
   align-items: center;

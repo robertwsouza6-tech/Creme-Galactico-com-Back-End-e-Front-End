@@ -197,7 +197,6 @@ function Cadastro() {
           </div>
 
           <div className="form_card">
-            {/* Abas de alternância entre Login e Cadastro */}
             <div className="auth_tabs">
               <button
                 type="button"

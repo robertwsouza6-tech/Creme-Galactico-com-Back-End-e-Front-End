@@ -349,7 +349,6 @@ export function ProdutosProvider({ children }: { children: ReactNode }) {
     }
   });
 
-  // Sincroniza produtos cadastrados na API ao carregar a aplicação
   useEffect(() => {
     let ativo = true;
 
@@ -410,7 +409,6 @@ export function ProdutosProvider({ children }: { children: ReactNode }) {
           return atualizadas;
         });
       } catch {
-        // Se a API estiver offline, mantém os produtos locais
       }
     }
 
@@ -445,7 +443,6 @@ export function ProdutosProvider({ children }: { children: ReactNode }) {
         idCriado = Number(criadoAPI.id);
       }
     } catch {
-      // Continua salvando localmente caso a API esteja offline
     }
 
     const novoItem: Produto = {
@@ -475,7 +472,6 @@ export function ProdutosProvider({ children }: { children: ReactNode }) {
       try {
         localStorage.setItem('cg_categorias_menu', JSON.stringify(atualizadas));
       } catch {
-        // ignora erro de cota
       }
 
       return atualizadas;
@@ -489,7 +485,6 @@ export function ProdutosProvider({ children }: { children: ReactNode }) {
     try {
       await produtoService.remover(produtoId);
     } catch {
-      // Continua removendo localmente caso a API esteja offline ou o item seja inicial
     }
 
     setCategorias((anteriores) => {
@@ -509,7 +504,6 @@ export function ProdutosProvider({ children }: { children: ReactNode }) {
       try {
         localStorage.setItem('cg_categorias_menu', JSON.stringify(atualizadas));
       } catch {
-        // ignora erro de cota
       }
 
       return atualizadas;

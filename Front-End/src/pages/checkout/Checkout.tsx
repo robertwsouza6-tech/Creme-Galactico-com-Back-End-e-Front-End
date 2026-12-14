@@ -210,7 +210,6 @@ function Checkout() {
           </div>
         ) : (
           <form className="checkout_grid" onSubmit={handleConfirmarPedido}>
-            {/* Coluna Esquerda: Forma de Pagamento */}
             <div className="checkout_coluna_principal">
               <div className="checkout_card">
                 <div className="checkout_card_titulo">
