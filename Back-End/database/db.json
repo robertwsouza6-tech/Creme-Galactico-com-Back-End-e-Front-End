@@ -1,0 +1,145 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "nome": "Administrador",
+      "email": "adm@cremegalactico.com",
+      "password": "adm123",
+      "role": "admin"
+    },
+    {
+      "id": 1796919132572,
+      "nome": "Robert Willkerson Alves de Souza",
+      "email": "robertwillkerson2007@gmail.com",
+      "password": "R1r2r3",
+      "role": "cliente",
+      "telefone": "11934586706",
+      "dataNascimento": "2007-12-14",
+      "cep": "09784-000",
+      "endereco": "Avenida Dom Pedro de Alcântara",
+      "numero": "372",
+      "bairro": "Vila São Pedro",
+      "complemento": ""
+    },
+    {
+      "id": 1797351580748,
+      "nome": "ROBERT WILLKERSON ALVES DE SOUZA",
+      "email": "robert.w.souza6@edu.senai.br",
+      "password": "R1r2r3",
+      "role": "cliente",
+      "telefone": "(11) 93458-6706",
+      "dataNascimento": "2007-12-14",
+      "cep": "09784-000",
+      "endereco": "Avenida Dom Pedro de Alcântara",
+      "numero": "372",
+      "bairro": "Vila São Pedro",
+      "complemento": ""
+    },
+    {
+      "id": 1797357621694,
+      "nome": "Jaiano caiado",
+      "email": "caiado@jaiona.com",
+      "password": "P1P2P3",
+      "role": "cliente",
+      "telefone": "(11) 88888-000",
+      "dataNascimento": "2007-12-14",
+      "cep": "08888-000",
+      "endereco": "Avenida Jairo",
+      "numero": "355",
+      "bairro": "Manausis",
+      "complemento": ""
+    }
+  ],
+  "produtos": [
+    {
+      "id": 1,
+      "nome": "Baunilha Estelar",
+      "descricao": "Madagascar com fava natural",
+      "preco": "R$ 14,90",
+      "imagem": "",
+      "alt": "Baunilha Estelar",
+      "categoriaId": "massa"
+    },
+    {
+      "id": 2,
+      "nome": "Chocolate Buraco Negro",
+      "descricao": "70% cacau intenso",
+      "preco": "R$ 16,90",
+      "imagem": "",
+      "alt": "Chocolate Buraco Negro",
+      "categoriaId": "massa"
+    },
+    {
+      "id": 5,
+      "nome": "Sundae Buraco Negro",
+      "descricao": "Chocolate, brownie e calda",
+      "preco": "R$ 18,90",
+      "imagem": "",
+      "alt": "Sundae Buraco Negro",
+      "categoriaId": "sundae"
+    },
+    {
+      "id": 9,
+      "nome": "Via Láctea",
+      "descricao": "Baunilha com calda de galáxia - 500ml",
+      "preco": "R$ 24,90",
+      "imagem": "",
+      "alt": "Shake Via Láctea",
+      "categoriaId": "milkshake"
+    },
+    {
+      "id": 13,
+      "nome": "Açaí Meteoro 300ml",
+      "descricao": "Puro + 2 toppings",
+      "preco": "R$ 16,90",
+      "imagem": "",
+      "alt": "Açaí Meteoro",
+      "categoriaId": "acai"
+    },
+    {
+      "id": 17,
+      "nome": "Aurora",
+      "descricao": "Frutas vermelhas e iogurte",
+      "preco": "R$ 9,90",
+      "imagem": "",
+      "alt": "Aurora",
+      "categoriaId": "picoles"
+    }
+  ],
+  "pedidos": [
+    {
+      "codigo": "CG-5899",
+      "cliente": "Administrador",
+      "total": 23.799999999999997,
+      "pagamento": "Pagamento na Entrega (troco para 12,00)",
+      "itensResumo": [
+        "1x Chocolate Buraco Negro"
+      ],
+      "status": "Preparando na Nave",
+      "criadoEm": "2026-12-10T16:44:05.000Z"
+    },
+    {
+      "codigo": "CG-7396",
+      "cliente": "ROBERT WILLKERSON ALVES DE SOUZA",
+      "total": 23.799999999999997,
+      "pagamento": "Pagamento na Entrega (troco para 12,00)",
+      "itensResumo": [
+        "1x Chocolate Buraco Negro"
+      ],
+      "status": "Preparando na Nave",
+      "criadoEm": "2026-12-15T16:31:01.687Z"
+    },
+    {
+      "codigo": "CG-2945",
+      "cliente": "ROBERT WILLKERSON ALVES DE SOUZA",
+      "total": 21.8,
+      "pagamento": "Pagamento na Entrega (troco para 12,00)",
+      "itensResumo": [
+        "1x Baunilha Estelar"
+      ],
+      "status": "Preparando na Nave",
+      "criadoEm": "2026-12-15T18:21:14.501Z"
+    }
+  ],
+  "avaliacoes": []
+}
