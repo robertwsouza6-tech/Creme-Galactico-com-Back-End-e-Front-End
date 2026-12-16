@@ -25,7 +25,6 @@ export function obterMediaPiloto(): { media: string; quantidade: number } {
         quantidade = dados.quantidade;
       }
     } catch {
-      // ignora erro de parse
     }
   }
 

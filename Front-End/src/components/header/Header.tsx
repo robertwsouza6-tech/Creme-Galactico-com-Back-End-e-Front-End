@@ -36,11 +36,11 @@ function Header() {
                 Avaliações
               </NavLink>
             </li>
-            <li>
+            {/* <li>
               <NavLink to="/acompanharPedido" onClick={fecharMenu}>
                 Acompanhar Trajetória
               </NavLink>
-            </li>
+            </li> */}
 
             {isAdmin && (
               <li>

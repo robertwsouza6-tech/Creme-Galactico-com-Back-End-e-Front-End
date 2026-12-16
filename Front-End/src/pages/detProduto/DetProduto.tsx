@@ -203,13 +203,16 @@ function DetProduto() {
                 </button>
               </div>
 
-              <button
+              <a target="_blank" className='btn_adicionar_detalhe' href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Creme%20Gal%C3%A1ctico">
+                Contactar à Nave
+              </a>
+              {/* <button
                 type="button"
                 className="btn_adicionar_detalhe"
                 onClick={handleAdicionarAoPedido}
               >
                 Adicionar à Nave • {formatarMoeda(subtotal)}
-              </button>
+              </button> */}
             </div>
           </div>
         </div>

@@ -139,6 +139,62 @@
       ],
       "status": "Preparando na Nave",
       "criadoEm": "2026-12-15T18:21:14.501Z"
+    },
+    {
+      "codigo": "CG-4822",
+      "cliente": "ROBERT WILLKERSON ALVES DE SOUZA",
+      "total": 74.5,
+      "pagamento": "Pagamento na Entrega (troco para 12,00)",
+      "itensResumo": [
+        "5x Baunilha Estelar"
+      ],
+      "status": "Preparando na Nave",
+      "criadoEm": "2026-12-16T16:38:35.317Z"
+    },
+    {
+      "codigo": "CG-9249",
+      "cliente": "ROBERT WILLKERSON ALVES DE SOUZA",
+      "total": 21.8,
+      "pagamento": "Pagamento na Entrega (troco para 12,00)",
+      "itensResumo": [
+        "1x Baunilha Estelar (Anéis de Caramelo Salgado, Calda de Galáxia (Chocolate Belga), Poeira Estelar (Leite Ninho))"
+      ],
+      "status": "Preparando na Nave",
+      "criadoEm": "2026-12-16T16:49:19.893Z"
+    },
+    {
+      "codigo": "CG-6821",
+      "cliente": "ROBERT WILLKERSON ALVES DE SOUZA",
+      "total": 51.6,
+      "pagamento": "Pagamento na Entrega (troco para 12,00)",
+      "itensResumo": [
+        "3x Baunilha Estelar (Anéis de Caramelo Salgado, Calda de Galáxia (Chocolate Belga), Poeira Estelar (Leite Ninho))"
+      ],
+      "status": "Preparando na Nave",
+      "criadoEm": "2026-12-16T16:57:02.581Z"
+    },
+    {
+      "codigo": "CG-7086",
+      "cliente": "ROBERT WILLKERSON ALVES DE SOUZA",
+      "total": 36.7,
+      "pagamento": "Pix Instantâneo",
+      "itensResumo": [
+        "1x Baunilha Estelar (Morango Fresco)",
+        "1x Baunilha Estelar"
+      ],
+      "status": "Preparando na Nave",
+      "criadoEm": "2026-12-16T17:25:07.074Z"
+    },
+    {
+      "codigo": "CG-9632",
+      "cliente": "ROBERT WILLKERSON ALVES DE SOUZA",
+      "total": 23.799999999999997,
+      "pagamento": "Pix Instantâneo",
+      "itensResumo": [
+        "1x Chocolate Buraco Negro"
+      ],
+      "status": "Preparando na Nave",
+      "criadoEm": "2026-12-16T17:29:10.738Z"
     }
   ],
   "avaliacoes": []
