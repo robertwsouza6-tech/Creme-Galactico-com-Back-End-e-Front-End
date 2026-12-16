@@ -394,7 +394,7 @@ function Cadastro() {
                     Li e concordo com os{' '}
                     <Link to="/termosPrivacidade" className="terms_link">
                       Termos de Uso e Política de Privacidade
-                    </Link>{'/ '}
+                    </Link>{' '}
                     da Creme Galáctico.
                   </span>
                 </label>
