@@ -282,13 +282,16 @@ function Menu() {
               >
                 Cancelar
               </button>
-              <button
+              {/* <button
                 type="button"
                 className="btn_modal_confirmar"
                 onClick={handleConfirmarAdicao}
               >
                 Adicionar à Sacola • {produtoModal.preco}
-              </button>
+              </button> */}
+              <a target="_blank" className='btn_modal_confirmar' href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Creme%20Gal%C3%A1ctico">
+                Contactar à Nave
+              </a>
             </div>
           </div>
         </div>

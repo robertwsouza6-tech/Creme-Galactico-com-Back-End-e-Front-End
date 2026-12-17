@@ -517,6 +517,8 @@ header {
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+  text-align: center;
 }
 
 .btn_modal_confirmar:hover {
